@@ -72,6 +72,12 @@ Nêu 4 phần mô phỏng, mỗi phần một hệ quả cụ thể cho kết lu
 3. Cảm biến và giao thông kịch bản: vật thể chỉ có nhiễu đơn giản với tỉ lệ rớt 3% và xe xung quanh chạy theo kịch bản không nhường/phản ứng lại xe mình, làm đơn giản hóa bài toán tương tác đa tác nhân khi đổi làn.
 4. Độ trễ đặt sẵn: `latency` là hằng số đặt trước (0,25–2 s) thay vì độ trễ suy luận biến thiên trên phần cứng thật, nên ngưỡng chuyển pha của cổng tuổi quan sát (`1,0 s`) chỉ đúng với cấu hình `STALE_S = 1,5 s` trong mô phỏng này.
 
+## 5. Bonus
+
+- Giảm tốc thay cho takeover (`guard --fallback`, `tau=inf`, 5 seed tuning): khi bật `--fallback`, cả 6 thiết kế guard đều đạt `5/5` tới đích, `0/5` va chạm, `0/5` timeout và `0,00` takeover/lần (`0%` bước người lái), thay vì `3,00–6,00` takeover/lần (`16%–33%` bước người lái) như khi không có fallback (ngoại trừ `none` vốn `0,00` takeover/lần).
+- D · cửa sổ nhãn (`window`, 5 seed tuning): `W=0,5 s` (precision `0,17`, recall `0,40`), `W=1 s` (`0,15` / `0,57`), `W=2 s` (`0,09` / `0,61`), `W=3 s` (`0,06` / `0,64`). Khi tăng `W`, recall tăng nhưng precision giảm mạnh vì nhiều khung lái bình thường trước khi xảy ra lỗi bị gắn nhãn dương tính giả, nên nhãn "W giây trước takeover" là nhãn nhiễu cho dữ liệu sửa lỗi.
+- F · jerk (`jerk`, 5 seed tuning, `n_switch = 63` lần): không có `blend_switch` (`blend 0 s`), jerk lớn nhất quanh lúc đổi quyền là `111,19 m/s^3` so với phần còn lại `11,40 m/s^3` (`0` va chạm); khi bật `blend_switch` (`blend 0,5 s`), jerk lúc đổi quyền giảm còn `25,27 m/s^3` so với phần còn lại `9,83 m/s^3` (`0` va chạm).
+
 ## Ghi nhận hỗ trợ
 
 Sử dụng trợ lý AI để hỗ trợ kiểm tra mã nguồn, chạy lệnh thí nghiệm và tổng hợp số liệu từ `results.json` và `results/*.csv`.

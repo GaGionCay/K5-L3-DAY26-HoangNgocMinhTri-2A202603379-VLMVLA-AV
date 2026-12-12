@@ -494,19 +494,32 @@ def switch_jerk(jerk, authority, window=0.5, dt=DT) -> dict:
 def fallback_plan(ep: Episode, prop) -> dict:
     """Bonus: a SLOW plan in the lane the car is in now, made at the current time (passes ``check_proposal``)."""
     # BEGIN BONUS fallback_plan
-    raise NotImplementedError("Bonus chưa làm")
+    return {
+        "action": "SLOW",
+        "samples": ["SLOW"],
+        "t_obs": ep.t,
+        "t_ready": ep.t,
+        "target_lane": ep.lane_now(),
+    }
     # END BONUS fallback_plan
 
 
 def blend_switch(prev, new, k, n) -> tuple:
     """Bonus: step ``k`` of ``n`` after a switch: ``a = k / n``, return ``(1 - a) * prev + a * new`` per component."""
     # BEGIN BONUS blend_switch
-    raise NotImplementedError("Bonus chưa làm")
+    a = k / n if n > 0 else 1.0
+    return ((1.0 - a) * prev[0] + a * new[0], (1.0 - a) * prev[1] + a * new[1])
     # END BONUS blend_switch
 
 
 def pre_window_labels(authority, window, dt=DT) -> list:
     """Bonus: ``True`` for the steps in ``[start - window, start)`` before every takeover segment start."""
     # BEGIN BONUS pre_window_labels
-    raise NotImplementedError("Bonus chưa làm")
+    labels = [False] * len(authority)
+    w_steps = int(round(window / dt)) if dt > 0 else 0
+    for start, _ in takeover_segments(authority):
+        lo = max(0, start - w_steps)
+        for j in range(lo, start):
+            labels[j] = True
+    return labels
     # END BONUS pre_window_labels
